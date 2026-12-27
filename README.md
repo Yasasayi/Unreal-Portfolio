@@ -2,7 +2,7 @@
 
 서민석의 게임 클라이언트 개발 포트폴리오입니다. 각 게임의 썸네일을 누르면 시연 영상을 볼 수 있고, **구현 내용**을 펼치면 주요 기술을 확인할 수 있습니다.
 
-[포트폴리오 보기](https://minseok-games.sms1599.chatgpt.site/)
+[포트폴리오 보기](https://yasasayi.github.io/Unreal-Portfolio/)
 
 | 프로젝트 | 주요 구현 | 시연 영상 |
 | --- | --- | --- |
@@ -21,3 +21,11 @@ python -m http.server 8000 --bind 127.0.0.1
 브라우저에서 [localhost:8000](http://localhost:8000)을 엽니다.
 
 프로젝트 소개와 영상 링크는 `index.html`, 반응형 스타일은 `style.css`, 픽셀 배경과 영상 재생은 각각 `sky.js`와 `video.js`에서 수정할 수 있습니다.
+
+## About Me
+
+[소개 페이지](https://yasasayi.github.io/Unreal-Portfolio/about.html)의 소개, 기술 스택, 연락처는 `about.html`에서 수정합니다. 이메일은 예시이며 실제 주소 등록 시 교체합니다. 작업실 일러스트는 `studio.js`로 그립니다.
+
+기술 아이콘은 [Simple Icons 13.21.0](https://github.com/simple-icons/simple-icons/tree/13.21.0/icons)을 사용했습니다.
+
+소스는 `main`에서 관리하며 GitHub Pages는 `gh-pages` 브랜치의 루트를 게시합니다.
