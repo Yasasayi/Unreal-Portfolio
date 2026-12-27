@@ -77,3 +77,19 @@ rect(96,96,45,32,ink);rect(98,96,41,24,'#27203e')
 rect(98,96,41,2,'#58416c');rect(100,98,37,2,'#40315a')
 for(let i=0;i<5;i++)rect(102+7*i,103,3,9,'#1a192f')
 for(let y=0;y<18;y++)rect(0,110+y,180,1,'rgba(12,14,25,'+y/18+')')
+
+// Monitor cursor, drifting steam and the traveler's blink.
+const room = ctx.getImageData(0,0,180,136)
+window.drawScene = t => {
+  ctx.putImageData(room,0,0)
+  if(t%1 < .6) rect(42,80,4,1,'#aeea99')
+  if(t%5.1 < .16) {
+    rect(108,70,2,3,ink)
+    rect(116,70,2,3,ink)
+  }
+  for(let i=0;i<10;i++) {
+    const k=(t*5+i*1.7)%17
+    rect(37+Math.round(1.6*Math.sin(k*.6+t)),82-Math.floor(k),1,2,'rgba(245,221,255,'+(.65-k/27)+')')
+  }
+  for(let i=0;i<8;i++)rect(14+i*21,15+i*13%29,1,1,'rgba(255,237,199,'+(.5+.5*Math.sin(2*t+i))+')')
+}

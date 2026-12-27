@@ -11,7 +11,6 @@ for(let i=0;i<240;i++){
  box(x,y,1,1,'rgba(255,245,240,'+rand()+')')
  if(i%21===0){box(x-1,y,3,1,'#ffdcca88');box(x,y-1,1,3,'#ffdcca88')}
 }
-for(let i=0;i<3;i++)for(let j=0;j<18;j++)box([265,463,323][i]-j,[29,19,10][i]+j*.45,2,1,'rgba(255,227,242,'+(18-j)/24+')')
 for(let i=-26;i<=26;i++){
  let r=Math.round(Math.sqrt(700-i*i))
  if(i===10||i===16||i===21||i===22)continue
@@ -64,5 +63,73 @@ for(let x=397;x<474;x++){
 // Traveler with a windblown scarf
 const sprite=[
 '        rrrrrr','       rrrrrrrr','      rroooooorr','     rroo######r','     ro##y##y##r','     ro########r','      r########','rrr   rrrrrrrrrr','  rrrrrroooorrr','    rr##bb##rrr','      ##bb###rrr','     y##bb##yrrr','     ##bbbb##rrrr','     ########rrrr','      ##  ##','     ###  ###']
-sprite.forEach((row,y)=>[...row].forEach((k,x)=>{if(k!=' ')box(415+x,96+y,1,1,({r:'#e74255',o:'#ff895f','#':'#101126',y:'#ffd99d',b:'#51436d'})[k])}))
-for(let i=0;i<38;i++)box(435+rand()*95,91+rand()*42,1,1,'#ffa474')
+// Cache the terrain. Only the light, ripples and sprite need updating.
+const landscape = document.createElement('canvas')
+landscape.width=540
+landscape.height=160
+landscape.getContext('2d').drawImage(canvas,0,0)
+const stars = Array.from({length:92},()=>[Math.floor(rand()*540),Math.floor(rand()*53),rand()*7])
+const timeButton=document.querySelector('.time')
+let night=false, lastTime=0
+timeButton.hidden=false
+timeButton.onclick=()=>{
+  night=!night
+  timeButton.querySelector('span').textContent=night?'노을로 전환':'밤으로 전환'
+  timeButton.querySelector('path').setAttribute('d',night?
+    'M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM5 5h6v6H5zM2 2h2v2H2zm10 0h2v2h-2zM2 12h2v2H2zm10 0h2v2h-2z':
+    'M6 1h4v2H6v3H4v4h2v2h5v-2h3v2h-2v2H5v-2H3v-2H1V5h2V3h3zM12 1h1v2h2v1h-2v2h-1V4h-2V3h2z')
+  window.drawScene(lastTime)
+}
+const palette={r:'#f64455',o:'#ff925e','#':'#101126',y:'#ffe195',b:'#51436d'}
+window.drawScene=t=>{
+  lastTime=t
+  ctx.drawImage(landscape,0,0)
+  if(night) {
+    ctx.globalCompositeOperation='multiply'
+    box(0,0,540,160,'#556eff')
+    ctx.globalCompositeOperation='source-over'
+    for(let i=-26;i<=26;i++) {
+      const width=Math.round(Math.sqrt(700-i*i))
+      box(379-width,82+i,2*width,1,'#e0efff')
+    }
+    for(const [x,y,w] of [[367,69,6],[365,74,10],[389,79,7],[376,90,4]])box(x,y,w,3,'#c2d7fb')
+  }
+  for (const [x,y,p] of stars) {
+    ctx.globalAlpha=.48+.46*Math.sin(t*1.9+p)
+    box(x,y,1,1,'#fffbea')
+    if(p>6.5&&ctx.globalAlpha>.75){ box(x-1,y,3,1,'#fff9de'); box(x,y-1,1,3,'#fff9de') }
+  }
+  ctx.globalAlpha=1
+  for(let i=0;i<3;i++) {
+    const k=(t+3*i)%10
+    if(k>1.5)continue
+    for(let j=0;j<23;j++) {
+      ctx.globalAlpha=(1-j/23)*Math.sin(k*Math.PI/1.5)
+      box([327,500,404][i]-k*68+j,11+31*k-j*.46,2,1,'#ffeed8')
+    }
+  }
+  ctx.globalAlpha=1
+  for(let i=0;i<18;i++){
+    const phase=t*1.7+i*7.2
+    box(372+8*Math.sin(phase*.55),114+i%11,3+Math.round(2*Math.sin(phase)),1,night?'#badfff':'#ffe4a3')
+  }
+  // Small hand-drawn towers on the distant ridge.
+  for(const [x,y,w] of [[298,76,5],[304,68,6],[311,78,4],[316,74,5]]){
+    box(x,y,w,95-y,'#483365')
+    for(let j=0;j<5;j++)box(x+Math.floor(j/2),y-j,w-2*Math.floor(j/2),1,'#30224b')
+    box(x+2,y+2,1,2,night?'#ffdc7e':'#ffab7f')
+  }
+  // Cloth trails behind the hood. Feet stay planted on the ledge.
+  for(let i=0;i<15;i++)box(421-i,103+Math.sin(i*.45-4*t)*(i*.14),1,2,'#f64455')
+  sprite.forEach((row,y)=>[...row].forEach((k,x)=>{
+    if(k===' '||(x<6&&y>=7&&y<10))return
+    box(415+x,96+y-(y<10&&t%3<1.2?1:0),1,1,k==='y'&&t%4<.16?palette['#']:palette[k])
+  }))
+  for(let i=0;i<40;i++){
+    const u=(i*.618+t*.056)%1
+    ctx.globalAlpha=Math.sin(u*Math.PI)
+    box(405+i*73%121+Math.sin(i+t)*3,129-u*42,1,1,i%2?'#ffb85c':'#fff7a1')
+  }
+  ctx.globalAlpha=1
+}
+window.drawScene(1)
