@@ -44,8 +44,8 @@ canvas{image-rendering:pixelated}
 .actions a:first-child:hover{background:#ccffa2}
 .actions a:active{transform:translateY(2px)}
 .time{position:absolute;right:max(7%,(100% - 1240px)/2);bottom:18px;gap:9px;color:#dedff2;font-size:.87rem;background:#101226c9;padding:7px 12px;border:1px solid #ffffff36;border-radius:5px}
-.time svg{width:17px;fill:#ffe19b}
-.time:hover svg{transform:rotate(-16deg)}
+.time{color-scheme:dark;cursor:pointer;font-family:inherit;min-height:38px}
+.time:focus-visible{outline:2px solid var(--accent)}
 /* Project gallery */
 #projects{padding:42px 0 76px}
 #projects h2:after,.skills h2:after{content:"";height:1px;background:var(--line);flex:1;margin-left:12px}
