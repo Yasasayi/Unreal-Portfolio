@@ -129,12 +129,6 @@ window.drawScene=t=>{
     const phase=t*1.7+i*7.2
     box(372+8*Math.sin(phase*.55),114+i%11,3+Math.round(2*Math.sin(phase)),1,night?'#badfff':'#ffe4a3')
   }
-  // Small hand-drawn towers on the distant ridge.
-  for(const [x,y,w] of [[298,76,5],[304,68,6],[311,78,4],[316,74,5]]){
-    box(x,y,w,95-y,'#483365')
-    for(let j=0;j<5;j++)box(x+Math.floor(j/2),y-j,w-2*Math.floor(j/2),1,'#30224b')
-    box(x+2,y+2,1,2,night?'#ffdc7e':'#ffab7f')
-  }
   // Cloth trails behind the hood. Feet stay planted on the ledge.
   for(let i=0;i<15;i++)box(421-i,103+Math.sin(i*.45-4*t)*(i*.14),1,2,'#f64455')
   sprite.forEach((row,y)=>[...row].forEach((k,x)=>{
