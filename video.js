@@ -19,19 +19,54 @@ dialog.querySelector('button').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog && !dialog.matches(':hover'))dialog.close()}
 dialog.onclose=()=>player.replaceChildren()
 
-// Keep the project menu in sync when visitors scroll between games.
+// Keep shared links and browser history in sync with the selected project.
 const menu = document.querySelector('.jump')
 if (menu) {
-  const links = [...menu.querySelectorAll('a')]
-  const cases = links.map(link => document.querySelector(link.hash))
-  function updateMenu() {
-    const current = cases.filter(item => item.getBoundingClientRect().top <= innerHeight * .35).length - 1
-    links.forEach((link,index) => {
-      if (index === Math.max(0,current)) link.setAttribute('aria-current','location')
-      else link.removeAttribute('aria-current')
+  const tabs = [...menu.querySelectorAll('a')]
+  const panels = tabs.map(tab => document.querySelector(tab.hash))
+  menu.setAttribute('role','tablist')
+
+  function selectProject() {
+    const active = Math.max(0,tabs.findIndex(tab => tab.hash === location.hash))
+    if (dialog.open) dialog.close()
+    tabs.forEach((tab,i) => {
+      tab.setAttribute('aria-selected',String(i === active))
+      tab.tabIndex = i === active ? 0 : -1
+      panels[i].hidden = i !== active
     })
   }
-  addEventListener('scroll',updateMenu,{passive:true})
-  addEventListener('resize',updateMenu)
-  updateMenu()
+
+  tabs.forEach((tab,i) => {
+    const panel = panels[i]
+    tab.id = 'tab-' + panel.id
+    tab.setAttribute('role','tab')
+    tab.setAttribute('aria-controls',panel.id)
+    panel.setAttribute('role','tabpanel')
+    panel.setAttribute('aria-labelledby',tab.id)
+    tab.addEventListener('click',event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      if (location.hash !== tab.hash) history.pushState(null,'',tab.hash)
+      selectProject()
+      if (menu.getBoundingClientRect().top <= 0) panel.scrollIntoView()
+    })
+    tab.addEventListener('keydown',event => {
+      const next = {
+        ArrowRight:(i+1)%tabs.length, ArrowLeft:(i+tabs.length-1)%tabs.length,
+        Home:0, End:tabs.length-1, ' ':i
+      }[event.key]
+      if (next === undefined) return
+      event.preventDefault()
+      tabs[next].focus({preventScroll:true})
+      tabs[next].click()
+    })
+  })
+  document.querySelector('footer a[href="#top"]').addEventListener('click',event => {
+    event.preventDefault()
+    window.scrollTo(0,0)
+    document.querySelector('header a').focus({preventScroll:true})
+  })
+  window.addEventListener('popstate',selectProject)
+  window.addEventListener('hashchange',selectProject)
+  selectProject()
 }

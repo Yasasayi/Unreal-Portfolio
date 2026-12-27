@@ -56,15 +56,10 @@ nav [aria-current="page"] { color:#b1f67d }
 }
 
 /* Home */
-.actions,.overview,.overview a,.overview span { display:flex;align-items:center }
+.actions { display:flex;align-items:center }
 .actions { gap:24px; margin-top:25px; font-weight:bold; font-size:.95rem }
 .actions a:first-child { background:#b1f67d; color:#10141d; padding:10px 20px; border-radius:5px }
 .actions a:first-child:hover { background:#cdfca9 }
-.overview { justify-content:space-between; padding:23px 0; border-bottom:1px solid #30303e; font-size:.94rem }
-.overview a { gap:32px }
-.overview span { gap:8px }
-.overview span span:not(:last-child) { margin-right:16px }
-.overview svg { width:25px; height:25px }
 .read { color:#b1f67d; font-weight:600; font-size:.94rem; align-self:flex-start }
 .read:hover,.actions a:last-child:hover { text-decoration:underline }
 #projects { padding-top:36px }
@@ -74,9 +69,13 @@ nav [aria-current="page"] { color:#b1f67d }
 .portfolio h1 { font-size:clamp(2.5rem,4vw,4rem); margin:50px 0 18px }
 .jump { position:sticky; top:0; z-index:2; background:#0c0e19; border-bottom:1px solid #353646; height:60px; color:#ced0df }
 .jump a { display:flex; align-items:center; height:100%; border-bottom:3px solid transparent }
-.jump a[aria-current] { color:#b1f67d; border-color:currentColor }
+.jump a[aria-selected="true"] { color:#b1f67d; border-color:currentColor }
 .case { display:block; scroll-margin-top:60px; padding:48px 0 64px }
-.case+.case { border-top:1px solid #30303e }
+.case[hidden] { display:none }
+@supports selector(:has(*)) {
+  .portfolio main:not(:has(.case:target)) .case:not([role]):not(:first-of-type),
+  .portfolio main:has(.case:target) .case:not([role]):not(:target) { display:none }
+}
 .case .meta { margin:0 }
 .case h2 { font-size:clamp(2.15rem,3.8vw,3.5rem); line-height:1.15; margin:8px 0 28px }
 .case-body { display:grid;grid-template-columns:1.1fr 1fr; gap:5%; align-items:start }
@@ -94,11 +93,6 @@ nav [aria-current="page"] { color:#b1f67d }
  .actions { margin-top:15px; gap:18px; font-size:.875rem }
  .actions a:first-child { padding:8px 14px }
  .hero canvas { height:56% }
- .overview { font-size:.86rem; padding:17px 0 }
- .overview a { gap:14px }
- .overview svg { width:20px; height:20px }
- .overview span { gap:5px }
- .overview span span:not(:last-child) { margin-right:6px }
  .portfolio h1 { margin:30px 0 12px }
  .case { padding:30px 0 38px }
  .case h2 { margin-bottom:18px }
@@ -108,12 +102,25 @@ nav [aria-current="page"] { color:#b1f67d }
  header nav { gap:12px }
  header nav .brand { font-size:0; gap:0 }
  header nav .brand svg { display:block }
- .overview b { display:none }
- .overview a:last-child { flex-shrink:0 }
 }
 @media(max-width:380px){
  .jump a { text-align:center; max-width:30%; line-height:1.22 }
- .overview svg { width:17px; height:17px }
- .overview { font-size:.8rem }
  .hero p { font-size:.94rem }
+}
+
+.history ul { list-style:none; padding:0; margin:0 }
+.history li {
+  display:grid;
+  grid-template-columns:6rem 1fr auto;
+  align-items:center;
+  gap:16px;
+  padding:16px 0;
+}
+.history li+li { border-top:1px solid #282938 }
+.history strong { color:#b1f67d }
+.history span { color:#bdc0d1 }
+.history small { font-family:monospace }
+@media(max-width:600px) {
+  .history li { grid-template-columns:3rem 1fr; gap:4px 12px }
+  .history small { grid-column:2 }
 }
