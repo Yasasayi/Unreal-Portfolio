@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서민석 | 게임 클라이언트 개발 포트폴리오</title>
+<meta name="description" content="서민석의 게임 개발 프로젝트. Lostark Project, Project MW, Dungeon Maker의 플레이 영상과 구현 내용을 소개합니다.">
+<link rel="stylesheet" href="style.css"><script defer src="sky.js"></script><script defer src="video.js"></script></head>
+<body id="top">
+<header><nav class="wrap"><a class="brand" href="#top"><svg width="35" height="28" viewBox="0 0 18 14" aria-hidden="true"><path fill="#b1f67d" d="M3 1h4v1h4V1h4v1h1v2h1v3h1v6h-4v-1h-1v-2H5v2H4v1H0V7h1V4h1V2h1Z"/><path d="M4 4h1v2h2v1H5v2H4V7H2V6h2zm7 2h2v2h-2zm3-2h2v2h-2z" fill="#10111b"/></svg>Minseok Seo</a>
+<a href="#projects">프로젝트</a><a class="github" href="https://github.com/Yasasayi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 .6a12 12 0 0 0-3.8 23.3c.6.1.8-.3.8-.6v-2.4c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.2-3.2c-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2a4.7 4.7 0 0 1 1.2 3.2c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.2.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .6"/></svg>GitHub</a></nav></header>
+<main>
+<section class="hero"><canvas width="540" height="160" aria-hidden="true"></canvas>
+<div class="wrap"><div class="role">게임 클라이언트 개발자</div>
+<h1>서민석<span aria-hidden="true">_</span></h1>
+<p>Unreal Engine과 C++로 게임을 만듭니다.<br>보스의 공격 패턴을 설계하고, 멀티플레이 환경에서<br class="desktop"> 차량의 움직임을 동기화하는 작업을 했습니다.</p></div></section>
+<section id="projects" class="wrap">
+<h2><svg width="25" height="25" viewBox="0 0 13 13" aria-hidden="true"><path fill="currentColor" d="M0 0h5v5H0zm7 0h5v5H7zM0 7h5v5H0zm7 0h5v5H7z"/></svg>프로젝트</h2>
+<div class="grid">
+<article id="lostark"><a class="cover" href="https://youtu.be/JjOylvrYd78" aria-label="Lostark Project 시연 영상 재생"><img src="JjOylvrYd78.jpg" alt="카멘과의 1대1 보스전"><i></i></a>
+<div class="meta">Unreal Engine 5.8 · C++</div><h3>Lostark Project</h3>
+<p>로스트아크의 카멘 레이드를 1대1 소울라이크 보스전으로 재구성했습니다. 두 페이즈에 걸쳐 보스의 공격을 읽고 가드와 회피, 카운터로 대응합니다.</p>
+<details><summary>구현 내용</summary><p>StateTree가 추적과 공격을 선택하고, 애니메이션 몽타주 안에서 후속 공격을 결정합니다. 타격 판정 구간을 따로 두어 한 번의 공격이 같은 대상에게 중복 피해를 주지 않도록 했습니다.</p></details></article>
+<article id="mw"><a class="cover" href="https://youtu.be/WI8gYfAEzgA" aria-label="Project MW 시연 영상 재생"><img src="WI8gYfAEzgA.jpg" alt="여러 플레이어의 화면에서 본 레이스"><i></i></a>
+<div class="meta">Unreal Engine 5.8 · C++</div><h3>Project MW</h3>
+<p>2~4명이 직접 트랙을 만들고 함께 달리는 멀티플레이 레이싱 게임입니다. 같은 경기를 여러 플레이어의 화면에서 비교할 수 있습니다.</p>
+<details><summary>구현 내용</summary><p>차량과 지면 사이의 거리를 측정해 서스펜션과 다운포스를 계산합니다. EOS 세션으로 경기에 접속하고, 서버가 확정한 트랙과 차량 상태를 바탕으로 각 클라이언트의 위치를 보정합니다.</p></details></article>
+<article id="dungeon"><a class="cover" href="https://youtu.be/LJRWi_dWdpI" aria-label="Dungeon Maker 시연 영상 재생"><img src="LJRWi_dWdpI.jpg" alt="던전 방어를 마친 뒤의 스테이지 보상 화면"><i></i></a>
+<div class="meta">SFML 3.1 · C++20</div><h3>Dungeon Maker</h3>
+<p>마왕의 입장에서 영웅들의 침입을 막는 던전 디펜스 게임입니다. 밤에는 몬스터와 함정을 배치하고 낮에는 영웅들의 공격을 막아 보상을 얻습니다.</p>
+<details><summary>구현 내용</summary><p>SFML Project에서는 깊이 우선 탐색으로 던전의 방을 연결하고 너비 우선 탐색으로 보스 방까지의 거리를 확인합니다. 영웅들은 탐색 정보를 공유하고 보스 방을 발견하면 이동 경로를 바꿉니다.</p></details></article>
+</div></section></main>
+<footer class="wrap">© Minseok Seo<a href="#top">맨 위로</a></footer>
+<dialog aria-labelledby="title"><div class="bar"><strong id="title"></strong><button aria-label="닫기">×</button></div><div class="player"></div><a class="direct" target="_blank" rel="noopener">YouTube에서 보기</a></dialog>
+</body></html>
