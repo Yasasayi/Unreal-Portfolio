@@ -1,0 +1,23 @@
+# Unreal Portfolio
+
+서민석의 게임 클라이언트 개발 포트폴리오입니다. 각 게임의 썸네일을 누르면 시연 영상을 볼 수 있고, **구현 내용**을 펼치면 주요 기술을 확인할 수 있습니다.
+
+[포트폴리오 보기](https://minseok-games.sms1599.chatgpt.site/)
+
+| 프로젝트 | 주요 구현 | 시연 영상 |
+| --- | --- | --- |
+| Lostark Project | UE 5.8 · 보스 AI와 전투 판정 | [YouTube](https://youtu.be/JjOylvrYd78) |
+| Project MW | UE 5.8 · 차량 물리와 멀티플레이 동기화 | [YouTube](https://youtu.be/WI8gYfAEzgA) |
+| Dungeon Maker (SFML Project) | C++20 · SFML 3.1 · 던전 생성과 경로 탐색 | [YouTube](https://youtu.be/LJRWi_dWdpI) |
+
+## 로컬 실행
+
+별도 빌드 없이 저장소 루트에서 Python 3으로 실행합니다.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+브라우저에서 [localhost:8000](http://localhost:8000)을 엽니다.
+
+프로젝트 소개와 영상 링크는 `index.html`, 반응형 스타일은 `style.css`, 픽셀 배경과 영상 재생은 각각 `sky.js`와 `video.js`에서 수정할 수 있습니다.
