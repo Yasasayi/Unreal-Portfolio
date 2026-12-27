@@ -1,6 +1,6 @@
 # Unreal Portfolio
 
-서민석의 게임 클라이언트 개발 포트폴리오입니다. 각 게임의 썸네일을 누르면 시연 영상을 볼 수 있고, **구현 내용**을 펼치면 주요 기술을 확인할 수 있습니다.
+서민석의 게임 클라이언트 개발 포트폴리오입니다. 홈에서는 개발자와 작품을 요약해 소개합니다. [프로젝트](https://yasasayi.github.io/Unreal-Portfolio/projects.html)에서는 시연 영상과 게임별 구현 과정을 확인할 수 있습니다.
 
 [포트폴리오 보기](https://yasasayi.github.io/Unreal-Portfolio/)
 
@@ -20,7 +20,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 브라우저에서 [localhost:8000](http://localhost:8000)을 엽니다.
 
-프로젝트 소개와 영상 링크는 `index.html`, 반응형 스타일은 `style.css`, 픽셀 배경과 영상 재생은 각각 `sky.js`와 `video.js`에서 수정할 수 있습니다.
+홈 요약은 `index.html`, 작품별 설명은 `projects.html`, 영상 링크는 두 파일, 반응형 스타일은 `style.css`, 픽셀 배경과 영상 재생은 각각 `sky.js`와 `video.js`에서 수정할 수 있습니다.
 
 ## About Me
 
